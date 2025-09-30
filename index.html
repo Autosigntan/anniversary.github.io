@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anniversary Lock - Our Special Moment</title>
+    <link rel="stylesheet" href="style.css">       
+</head>
+<body>
+    <div class="container">
+        <!-- Lock Screen -->
+        <div id="lockScreen" class="card">
+            <div class="lock-icon">
+                <svg class="lock-svg" viewBox="0 0 24 24">
+                    <path d="M6 10V8C6 5.79086 7.79086 4 10 4H14C16.2091 4 18 5.79086 18 8V10H19C19.5523 10 20 10.4477 20 11V20C20 20.5523 19.5523 21 19 21H5C4.44772 21 4 20.5523 4 20V11C4 10.4477 4.44772 10 5 10H6ZM8 10H16V8C16 6.89543 15.1046 6 14 6H10C8.89543 6 8 6.89543 8 8V10Z"/>
+                </svg>
+                <svg class="heart-icon" viewBox="0 0 24 24">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                </svg>
+            </div>
+            
+            <h1>Anniversary Lock</h1>
+            <p class="subtitle">Enter our special date to unlock your surprise</p>
+            <div id="hint" class="hint"></div>
+            
+            <div id="pinContainer" class="pin-container">
+                <input type="password" class="pin-input" maxlength="1" readonly>
+                <input type="password" class="pin-input" maxlength="1" readonly>
+                <input type="password" class="pin-input" maxlength="1" readonly>
+                <input type="password" class="pin-input" maxlength="1" readonly>
+            </div>
+            
+            <div class="keypad">
+                <button class="key-button" onclick="enterNumber('1')">1</button>
+                <button class="key-button" onclick="enterNumber('2')">2</button>
+                <button class="key-button" onclick="enterNumber('3')">3</button>
+                <button class="key-button" onclick="enterNumber('4')">4</button>
+                <button class="key-button" onclick="enterNumber('5')">5</button>
+                <button class="key-button" onclick="enterNumber('6')">6</button>
+                <button class="key-button" onclick="enterNumber('7')">7</button>
+                <button class="key-button" onclick="enterNumber('8')">8</button>
+                <button class="key-button" onclick="enterNumber('9')">9</button>
+                <button class="key-button clear-button" onclick="clearPins()">Clear</button>
+                <button class="key-button zero-button" onclick="enterNumber('0')">0</button>
+                <div></div>
+            </div>
+            
+            <div class="love-footer">
+                <svg class="heart-small" viewBox="0 0 24 24">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                </svg>
+                <span>Made with love</span>
+                <svg class="heart-small" viewBox="0 0 24 24">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- Success Screen -->
+        <div id="successScreen" class="card hidden">
+            <div class="floating-hearts" id="floatingHearts"></div>
+            
+            <svg class="gift-icon" viewBox="0 0 24 24">
+                <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9H20L18 7H15L13.5 7.5C13.1 7.4 12.6 7.4 12 7.4S10.9 7.4 10.5 7.5L9 7H6L4 9H3C2.4 9 2 9.4 2 10V20C2 20.6 2.4 21 3 21H21C21.6 21 22 20.6 22 20V10C22 9.4 21.6 9 21 9Z"/>
+            </svg>
+            
+            <div id="successContent" class="fade-in">
+                <h1>Unlocked! 🎉</h1>
+                
+                <div class="success-message">
+                    <p style="font-size: 18px; font-weight: 600; margin-bottom: 20px;">
+                        Happy Anniversary, My Queen! 💕
+                    </p>
+                    
+                    <div class="message-box">
+                        "Every moment with you feels like a beautiful dream come true. 
+                        Thank you for being my partner, my best friend, and my greatest love. 
+                        Here's to many more years of laughter, adventures, and endless love together."
+                    </div>
+
+                    <!-- Icon Boxes Section -->
+                    <div class="icon-boxes">
+                        <div class="icon-box" onclick="showMemoriesPage()">
+                            <svg class="icon-box-icon" viewBox="0 0 24 24">
+                                <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/>
+                            </svg>
+                            <div class="icon-box-title">Our Memories</div>
+                            <div class="icon-box-subtitle">12 Months Journey</div>
+                        </div>
+                        
+                        <div class="icon-box" onclick="showLoveLetter()">
+                            <svg class="icon-box-icon" viewBox="0 0 24 24">
+                                <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                            </svg>
+                            <div class="icon-box-title">Love Letter</div>
+                            <div class="icon-box-subtitle">Personal Message</div>
+                        </div>
+                        
+                        
+
+                    <div class="surprise-box">
+                        <p class="surprise-title">Choose your adventure mommy above! 💕</p>
+                        <p class="surprise-hint">Each box leads to a special surprise just for you</p>
+                    </div>
+                </div>
+
+                <button class="reset-button" onclick="resetLock()">
+                    🔒 Lock Again
+                </button>
+            </div>
+
+            <div class="love-footer" style="margin-top: 30px;">
+                <svg class="heart-small" viewBox="0 0 24 24">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                </svg>
+                <span>Created with endless love</span>
+                <svg class="heart-small" viewBox="0 0 24 24">
+                    <path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.27 2 8.5C2 5.41 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.08C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.41 22 8.5C22 12.27 18.6 15.36 13.45 20.03L12 21.35Z"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+
+    <!-- Love Letter Page -->
+    <div id="loveLetterPage" class="love-letter-page hidden">
+        <div class="love-letter-container">
+            <button class="back-btn" onclick="hideLoveLetter()">← Back to Anniversary</button>
+            
+            <div class="letter-envelope">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body">
+                    <div class="letter-content">
+                        <div class="letter-header">
+                            <div class="letter-hearts">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </div>
+                            <h1>To My Dearest Love</h1>
+                            <div class="letter-date">On Our Special Anniversary</div>
+                        </div>
+
+                        <div class="letter-body">
+                            <p class="letter-greeting">My Beautiful Queen,</p>
+                            
+                            <p>Mommy it has been an honor to be called your husband your partner in life everything about you makes me happy and you complete me</p>
+                            
+                            <p>You came into my world like a gentle breeze on a summer day, bringing warmth, joy, and a love so pure that it transformed everything around me. Your smile became my sunrise, your laughter my favorite melody, and your love my greatest treasure.</p>
+                            
+                            <p>In these twelve months, you've shown me what it means to love and be loved unconditionally. Through every challenge we've faced, every dream we've shared, and every quiet moment we've cherished together, you've been my constant source of strength and happiness.</p>
+                            
+                            <p>I believe in my heart this is the happiest I have ever been all my life and i am so proud of you every single day even if you have your bad mood moments.</p>
+                            
+                            <p>As we celebrate this first anniversary, I want you to know that this is just the beginning of our beautiful story. I promise to love you for the rest of my life even in death, to support your dreams as if they were my own, and to cherish every moment we have together.</p>
+                            
+                            <p>Thank you for being my partner, my best friend, my confidant, and my greatest love. Thank you for choosing us, for believing in our future, and for making every day brighter just by being you.</p>
+                            
+                            <p class="letter-closing">Here's to forever and always, my love my Queen Majesty. Happy Anniversary!</p>
+                            
+                            <div class="letter-signature">
+                                <p>With all my love,</p>
+                                <div class="signature">Your Asawa Dada hehe ♥</div>
+                            </div>
+                        </div>
+
+                        <div class="letter-footer">
+                            <div class="letter-hearts-footer">
+                                <svg viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                                </svg>
+                            </div>
+                            <p class="letter-ps">P.S. Every day with you feels like a gift, and I can't wait to unwrap many more years together.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bouquet Gift Page -->
+
+
+
+    <!-- Our Memories Page -->
+    <div id="memoriesPage" class="memories-page hidden">
+        <!-- Hero Section -->
+        <div class="memories-hero">
+            <button class="back-btn" onclick="hideMemoriesPage()">← Back to Anniversary</button>
+            <div class="memories-hero-icons">
+                <svg class="memories-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <svg class="memories-sparkles" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M9 11H7l2-7 2 7h-2zm11.99 2.5L19 11l-1.99 2.5L19 16l1.99-2.5zM16 4l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3zm-5 12l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3z"/>
+                </svg>
+                <svg class="memories-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            
+            <h1>Our Love Journey</h1>
+            
+            <p>Twelve months of magic, growth, and endless love. Every moment a treasure, every memory a gift.</p>
+        </div>
+
+        <!-- Timeline Section -->
+        <div class="memories-timeline-container">
+            <!-- Month 1 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 1</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 11H7l2-7 2 7h-2zm11.99 2.5L19 11l-1.99 2.5L19 16l1.99-2.5zM16 4l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3zm-5 12l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3z"/>
+                            </svg>
+                        </div>
+                        <h3>The First</h3>
+                        <p>The very first month was filled with excitement, butterflies, and the thrill of discovering each other. Every smile felt new, every laugh unforgettable. This was the month of uneasiness, this is where we are both testing the waters, something special is starting.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 2 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 2</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h3>The Second</h3>
+                        <p>This month brought our hearts more closer we had deeper talks our trust with each other is getting much more deeper.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 3 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 3</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>The Third</h3>
+                        <p>By now, our third month its a new year and we have been tested by the lord and we still keep fighting for our relationship and our love is just going stronger.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 4 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 4</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                            </svg>
+                        </div>
+                        <h3>The Fourth</h3>
+                        <p>Our fourth month kept us steady even though sometimes I get overwhelmed by you because of your moodswings I still fought for you every single day</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 5 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 5</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h3>The Fifth</h3>
+                        <p>No journey is perfect. This month may have brought challenges, but it proved your resilience. Disagreements, stress, or obstacles only strengthened your bond. Together, you learned that love isn't avoiding storms, but holding each other's hand through them.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 6 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 6</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 11H7l2-7 2 7h-2zm11.99 2.5L19 11l-1.99 2.5L19 16l1.99-2.5zM16 4l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3zm-5 12l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3z"/>
+                            </svg>
+                        </div>
+                        <h3>Half a Year Together</h3>
+                        <p>Six months felt like a milestone. You looked back at how far you'd come, smiling at inside jokes and celebrating every little win. Half a year in, you knew this wasn't just a phase — it was the start of something lasting.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 7 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 7</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>The Seventh</h3>
+                        <p>This month helped us get through everything together even though we have our bad days but that cant stop our love and because of it it keps stronger.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 8 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 8</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z"/>
+                            </svg>
+                        </div>
+                        <h3>The Eight</h3>
+                        <p>By the eight month with all the hurdles that came across us we still have fought for each other learned when we were the ones who are mistaken.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 9 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 9</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h3>The Ninth</h3>
+                        <p>Until now our love just keep getting stronger and stronger and no one is going to stop that i am happy that you are with me on this life journey.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 10 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 10</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M9 11H7l2-7 2 7h-2zm11.99 2.5L19 11l-1.99 2.5L19 16l1.99-2.5zM16 4l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3zm-5 12l1 3h3l-1 1 1 3-3-1-3 1 1-3-1-1h3l1-3z"/>
+                            </svg>
+                        </div>
+                        <h3>The tenth</h3>
+                        <p>With everything going on we are still supporting each other through ups and downs .</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 11 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                    <div class="memories-timeline-line"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 11</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+                            </svg>
+                        </div>
+                        <h3>The Eleventh</h3>
+                        <p>Love proved itself in the little things — cozy nights in, meals cooked together, laughter over the smallest moments. Ordinary days became extraordinary simply because they were shared with the person you love.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Month 12 -->
+            <div class="memories-timeline-item">
+                <div class="memories-timeline-spacer"></div>
+                <div class="memories-timeline-dot-container">
+                    <div class="memories-timeline-dot"></div>
+                </div>
+                <div class="memories-timeline-card">
+                    <div class="memories-card">
+                        <div class="memories-card-header">
+                            <div class="memories-month-badge">Month 12</div>
+                            <svg class="memories-card-icon" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                            </svg>
+                        </div>
+                        <h3>One Year & Beyond</h3>
+                        <p>One full year together. A collection of firsts, challenges, triumphs, and countless memories. This month isn't just about looking back — it's about looking forward. To the years ahead, the dreams you'll chase, and the love that will only grow stronger with time.</p>
+                        <div class="memories-gradient-line"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="memories-footer">
+            <div class="memories-footer-content">
+                <svg class="memories-footer-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <h2>Forever & Always</h2>
+                <svg class="memories-footer-heart" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <p>Here's to many more chapters in our beautiful story ✨</p>
+        </div>
+    </div>
+
+    <script src="java.js"></script>
+</body>
+</html>
